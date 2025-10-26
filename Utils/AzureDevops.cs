@@ -216,20 +216,33 @@ namespace JeffPires.BacklogChatGPTAssistant.Utils
                     Path = "/fields/System.Description",
                     Value = workItem.Description
                 }
-,
-                workItem.Type == WorkItemType.Task ? new JsonPatchOperation()
-                    {
-                        Operation = Operation.Add,
-                        Path = "/fields/Microsoft.VSTS.Scheduling.RemainingWork",
-                        Value = workItem.RemainingWork
-                    } : new JsonPatchOperation()
-                    {
-                        Operation = Operation.Add,
-                        Path = "/fields/Microsoft.VSTS.Common.AcceptanceCriteria",
-                        Value = workItem.AcceptanceCriteria
-                    }
-,
             ];
+
+            if (workItem.Type == WorkItemType.Task)
+            {
+                patchDocument.Add(new JsonPatchOperation
+                {
+                    Operation = Operation.Add,
+                    Path = "/fields/Microsoft.VSTS.Scheduling.RemainingWork",
+                    Value = workItem.RemainingWork
+                });
+
+                patchDocument.Add(new JsonPatchOperation
+                {
+                    Operation = Operation.Add,
+                    Path = "/fields/Microsoft.VSTS.Scheduling.OriginalEstimate",
+                    Value = workItem.RemainingWork
+                });
+            }
+            else
+            {
+                patchDocument.Add(new JsonPatchOperation
+                {
+                    Operation = Operation.Add,
+                    Path = "/fields/Microsoft.VSTS.Common.AcceptanceCriteria",
+                    Value = workItem.AcceptanceCriteria
+                });
+            }
 
             if (workItem.ParentId.HasValue)
             {
