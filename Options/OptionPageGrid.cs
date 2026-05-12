@@ -55,6 +55,12 @@ namespace JeffPires.BacklogChatGPTAssistant.Options
         [DefaultValue(false)]
         public bool LogResponses { get; set; } = false;
 
+        [Category("General")]
+        [DisplayName("Timeout")]
+        [Description("Set the timeout for API requests in seconds. Default is 120 seconds.")]
+        [DefaultValue(120)]
+        public int Timeout { get; set; } = 120;
+
         #endregion General
 
         #region Model Parameters        

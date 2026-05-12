@@ -87,7 +87,7 @@ namespace JeffPires.BacklogChatGPTAssistant.Utils.Http
 
             lookHttp.DefaultRequestHeaders.Add("Accept-Encoding", "gzip, deflate");
             lookHttp.DefaultRequestHeaders.Connection.Add("keep-alive");
-            lookHttp.Timeout = new TimeSpan(0, 0, 120);
+            lookHttp.Timeout = TimeSpan.FromSeconds(options.Timeout);
 
             return lookHttp;
         }
